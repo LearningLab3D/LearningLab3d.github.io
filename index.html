@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Lab (Copy)</title>
+<meta name="claude:search" content="A learning website with 3D study modules. Organ Systems offers two: the human brain (lobes, Broca, Wernicke and Brodmann areas, slices, vessels, cranial nerves) and the skeletal system (all 206 bones, names in Georgian, Latin and English, a note on each). Molecular Biology has a 3D DNA model: structure, replication, transcription, translation. Each has a model to turn and tap, a gallery of labelled slides, and credits. Dark lab look, in English and Georgian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f16;--band:#121824;--ink:#eef1f6;--mut:#a3acbb;--line:rgba(255,255,255,.12);--brain:#f2c14e;--dna:#f7861e;--acc:var(--brain)}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian","Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans Georgian",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,15,22,.97);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-family:"Space Grotesk","Noto Sans Georgian",sans-serif;font-size:18px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.brand svg{flex:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:0 14px;min-height:40px;font-size:14px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(18px,3vw,28px)}
+.hero h1{font-size:clamp(32px,5.2vw,52px);max-width:18ch}
+.hero p{color:var(--mut);max-width:60ch;margin:12px 0 0;font-size:17px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(14px,2.4vw,24px);padding-bottom:clamp(36px,6vw,72px)}
+.mod{display:flex;flex-direction:column;text-align:start;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--band);padding:0;transition:transform .2s,border-color .2s}
+.mod:hover{transform:translateY(-3px);border-color:var(--c)}
+.mod img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#070a10}
+.cov{display:flex}.cov img+img{border-inline-start:2px solid var(--bg)}.cov img:not(:only-child){width:50%;aspect-ratio:8/9}
+.mods.in{margin-top:14px;padding-bottom:0}.more{color:var(--mut);margin:18px 0 60px}
+.mod .txt{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--c)}
+.mod h2{font-size:clamp(26px,3.2vw,34px)}
+.mod p{margin:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.07)}
+.open{margin-top:6px;font-weight:700;color:var(--c)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;border-radius:999px;padding:0 16px;min-height:44px;margin:22px 0 14px;font-size:15px}
+.sec-head h1{font-size:clamp(32px,4.6vw,48px);border-inline-start:6px solid var(--acc);padding-inline-start:14px}
+.sec-head p{color:var(--mut);margin:10px 0 0;max-width:70ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+.tabs a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.stage{position:relative;height:min(80vh,780px);min-height:460px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0c11}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.stage .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+.stage:fullscreen{border-radius:0;height:100%}
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;color:var(--mut);font-size:14px}
+.stage-bar button{margin-inline-start:auto;border:1px solid var(--line);background:none;border-radius:10px;padding:0 14px;min-height:44px}
+.sys{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
+.sys a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.sys a[aria-current]{background:var(--acc);border-color:var(--acc);color:#0b0f16}
+.sys span{color:var(--mut);font-size:14px}
+.notes{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.notes li{background:var(--band);border-radius:14px;padding:14px 16px;border-inline-start:4px solid var(--acc)}
+.notes b{display:block;margin-bottom:2px}
+h2.part{font-size:clamp(24px,3vw,30px);margin:clamp(30px,5vw,48px) 0 6px}
+h3.grp{font-size:18px;margin:22px 0 10px;color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.gal button{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#070a10;padding:0;text-align:start}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gal span{display:block;padding:8px 10px;font-size:14px}
+.gal button:hover{border-color:var(--acc)}
+.credit{margin:40px 0 60px;padding:16px 18px;border-radius:14px;background:var(--band);color:var(--mut);font-size:14px}
+.credit p{margin:0 0 6px}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(4,6,10,.94);display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb figure{flex:1;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;min-height:0}
+#lb img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;border-radius:8px}
+#lb figcaption{font-size:15px}
+#lb .ctl{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}
+#lb .ctl button{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:10px;min-height:44px;padding:0 16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 0 28px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.mod{transition:none}.mod:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="14" r="7" fill="#f2c14e"/><path d="M17 4c6 4 6 16 0 20M23 4c-6 4-6 16 0 20M18 9h4M17.5 14h5M18 19h4" stroke="#f7861e" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="brand">Learning Lab</span></a>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ka">ქარ</button></div>
+</div></div>
+
+<main id="home" class="wrap">
+ <div class="hero"><h1 id="h-title">Learning Lab</h1><p id="h-sub"></p></div>
+ <div class="mods" id="mods"></div>
+</main>
+
+<main id="sec" class="wrap" hidden></main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Slide">
+ <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+ <div class="ctl"><button id="lb-prev">‹</button><button id="lb-lab" hidden></button><button id="lb-next">›</button><button id="lb-x"></button></div>
+</div>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const T = {
+ en:{brand:"Learning Lab",title:"Pick a module to study",sub:"Each module opens its own section with an interactive 3D model, slides and notes.",open:"Open module →",back:"← All modules",model:"Interactive 3D model",slides:"Slides",full:"Full screen",wait:"Loading the 3D model…",close:"Close",labOn:"Hide labels",labOff:"Show labels",slidesN:n=>n+" slides",m3d:"3D model",foot:"Made for study. Models and slides keep their credits below each module.",credits:"Credits",notes:"Short notes",more:"More systems will be added here.",choose:"Choose a system",mN:n=>"3D models: "+n},
+ ka:{brand:"სასწავლო ლაბორატორია",title:"აირჩიე მოდული",sub:"თითოეული მოდული ხსნის საკუთარ განყოფილებას: ინტერაქტიული 3D მოდელი, სლაიდები და განმარტებები.",open:"მოდულის გახსნა →",back:"← ყველა მოდული",model:"ინტერაქტიული 3D მოდელი",slides:"სლაიდები",full:"მთელ ეკრანზე",wait:"3D მოდელი იტვირთება…",close:"დახურვა",labOn:"წარწერების დამალვა",labOff:"წარწერების ჩვენება",slidesN:n=>n+" სლაიდი",m3d:"3D მოდელი",foot:"შექმნილია სასწავლად. მოდელების წყაროები მითითებულია თითოეული მოდულის ბოლოს.",credits:"წყაროები",notes:"მოკლე კონსპექტი",more:"სხვა სისტემები აქ თანდათან დაემატება.",choose:"აირჩიე სისტემა",mN:n=>"3D მოდელი: "+n}
+};
+
+const V = {lateral:["Lateral view","გვერდითი ხედი"],medial:["Medial view","მედიალური ხედი"],superior:["Top view","ზედა ხედი"],inferior:["Bottom view","ქვედა ხედი"],oblique:["Oblique view","ირიბი ხედი"],back:["Back view","უკანა ხედი"],glass:["See-through view","გამჭვირვალე ხედი"],willis:["Circle of Willis","უილისის წრე"]};
+const it = (dir, f, t, alt) => ({src:`img/${dir}/${f}.jpg`, th:`img/thumb/${dir}_${f}.jpg`, t, alt: alt ? `img/${dir}/${alt}.jpg` : null});
+const views = (dir, pre, list, lab) => list.map(v => lab ? it(dir, `${pre}_${v}_labels`, V[v], `${pre}_${v}`) : it(dir, `${pre}_${v}`, V[v]));
+
+/* The site's content. Each entry of MODS is one card on the home page.
+   A module (see "molecular"): id, color, cover, name, desc, model {src, hash, name, note}, groups of slides, credit; "notes" is optional.
+   A group of modules (see "systems"): id, color, cover, name, desc, and "subs", a list of modules written the same way. It opens a page where one of them is chosen.
+   Every id is also the link: #molecular opens that module, and "aka" lists older links that should still open it.
+   All texts are [English, Georgian]. cover may be two pictures. A model page is loaded only when its module opens. */
+const MODS = [
+ {id:"systems", color:"#7cc6a4", cover:["img/thumb/brain_lobes_oblique.jpg","img/thumb/skeleton_skull_front.jpg"],
+  name:["Organ Systems","ორგანოთა სისტემები"],
+  desc:["The systems of the human body in 3D. Choose the brain or the skeleton.","ადამიანის სხეულის სისტემები 3D-ში. აირჩიე ტვინი ან ჩონჩხი."],
+  subs:[
+   {id:"brain", aka:["anatomy"], color:"#f2c14e", cover:"img/thumb/brain_lobes_oblique.jpg",
+    name:["Brain","ტვინი"],
+    desc:["The human brain in 3D: lobes, functional areas such as Broca's and Wernicke's, Brodmann areas by number, slicing in three planes, arteries, venous sinuses and cranial nerves.","ადამიანის ტვინი 3D-ში: წილები, ფუნქციური არეები (ბროკა, ვერნიკე და სხვ.), ბროდმანის ველები ნომრებით, ჭრილები სამ სიბრტყეში, არტერიები, ვენური სინუსები და თავის ტვინის ნერვები."],
+    model:{src:"brain.html", hash:{en:"#en"}, name:["Human brain","ადამიანის ტვინი"], note:["Use the buttons at the bottom: Lobes, Functional areas and Brodmann areas. Tap any part to read what it does. Some panel labels are in Georgian.","გამოიყენე ქვედა ღილაკები: წილები, ფუნქციური არეები და ბროდმანის ველები. დააჭირე ნებისმიერ ნაწილს მისი ფუნქციის წასაკითხად."]},
+    groups:[
+     {name:["Natural surface","ბუნებრივი ზედაპირი"], items:views("brain","nat",["lateral","medial","superior","inferior","oblique","back"])},
+     {name:["Lobes","წილები"], items:views("brain","lobes",["lateral","medial","superior","oblique"],true)},
+     {name:["Inner structures","შიდა სტრუქტურები"], items:views("brain","glass",["lateral","oblique"],true)},
+     {name:["Vessels and cranial nerves","სისხლძარღვები და ნერვები"], items:views("brain","vas",["lateral","medial","superior","inferior","oblique","glass","willis"])},
+     {name:["Slices","ჭრილები"], items:[
+       it("brain","s1_axial_half",["Axial slice","ჰორიზონტალური ჭრილი"]),
+       it("brain","s3_axial_deep",["Axial slice, deep structures","ჰორიზონტალური ჭრილი, შიდა სტრუქტურები"]),
+       it("brain","s4_coronal_lobes",["Coronal slice, lobes","ფრონტალური ჭრილი, წილები"]),
+       it("brain","s7_sagittal_nat",["Sagittal slice","საგიტალური ჭრილი"])]}
+    ],
+    credit:[
+     `Brain model: “Brain for Blender” by Anderson M. Winkler, <a href="https://brainder.org/brain-for-blender">brainder.org</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.`,
+     `Blood vessels and cranial nerves: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn, Marcin Zielinski and contributors), built on BodyParts3D © The Database Center for Life Science, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.`,
+     `The combined model and its renders are shared under CC BY-SA 4.0 with both credits above. Changes: materials, lobe colouring, Georgian labels, vessels fitted onto this brain, grey and white matter on the slices, renders and the web viewer. Schematic, not measured: the finest surface vessels, the folds of the cerebellum and the thickness of the cortex.`]},
+   {id:"skeletal", color:"#7cc6a4", cover:"img/thumb/skeleton_trio.jpg",
+    name:["Skeletal system","ძვლოვანი სისტემა"],
+    desc:["All 206 bones in 3D: their names in Georgian, Latin and English, a short note on each, and colouring by region and bone shape.","206-ვე ძვალი 3D-ში: სახელები ქართულად, ლათინურად და ინგლისურად, მოკლე განმარტება თითოეულზე, ფერებით დაყოფა ნაწილებად და ძვლის ფორმებად."],
+    model:{src:"skeleton.html", hash:{en:"#en",ka:"#ka"}, name:["Skeletal system in 3D","ძვლოვანი სისტემა 3D-ში"], note:["Tap a bone for its name and a short note. The buttons at the bottom colour the skeleton by division, region or bone shape.","დააჭირე ძვალს სახელისა და მოკლე განმარტებისთვის. ქვედა ღილაკები ჩონჩხს ფერებით ყოფს ნაწილებად და ძვლის ფორმებად."]},
+    notes:[
+     [["206 bones","206 ძვალი"],["An adult skeleton usually has 206 bones: 80 in the axial skeleton and 126 in the appendicular skeleton.","ზრდასრული ადამიანის ჩონჩხში ჩვეულებრივ 206 ძვალია: 80 საღერძე ჩონჩხში და 126 კიდურების ჩონჩხში."]],
+     [["What it does","რას აკეთებს"],["It supports the body, protects the organs, moves with the muscles, stores minerals and fat, and makes blood cells in the red marrow.","სხეულს საყრდენს აძლევს, იცავს ორგანოებს, კუნთებთან ერთად ამოძრავებს სხეულს, ინახავს მინერალებსა და ცხიმს, წითელ ტვინში კი სისხლის უჯრედები წარმოიქმნება."]],
+     [["Axial and appendicular","საღერძე და კიდურების"],["Axial: the skull, the vertebral column and the thoracic cage. Appendicular: the limbs and the girdles that attach them.","საღერძე: თავის ქალა, ხერხემლის სვეტი და გულმკერდი. კიდურების: კიდურები და სარტყლები, რომლებითაც ისინი ტანს უერთდება."]],
+     [["Bone shapes","ძვლის ფორმები"],["Long (femur), short (carpal bones), flat (sternum, ribs), irregular (vertebrae) and sesamoid (patella).","გრძელი (ბარძაყის ძვალი), მოკლე (მაჯის ძვლები), ბრტყელი (მკერდის ძვალი, ნეკნები), უსწორო ფორმის (მალები) და სესამოიდური (კვირისტავი)."]],
+     [["Vertebral column","ხერხემლის სვეტი"],["7 cervical, 12 thoracic and 5 lumbar vertebrae, then the sacrum and the coccyx.","კისრის 7, გულმკერდის 12 და წელის 5 მალა, შემდეგ გავის ძვალი და კუდუსუნი."]],
+     [["Ribs","ნეკნები"],["12 pairs: 1 to 7 are true ribs, 8 to 10 are false, and 11 and 12 are floating.","12 წყვილი: I–VII ნამდვილია, VIII–X ცრუ, XI–XII კი მერყევი."]]],
+    groups:[
+     {name:["Whole skeleton","მთლიანი ჩონჩხი"], items:[
+       it("skeleton","trio",["Front, side and back","წინიდან, გვერდიდან და უკნიდან"]),
+       it("skeleton","whole_labels",["Main bones","მთავარი ძვლები"],"whole"),
+       it("skeleton","div_labels",["Axial and appendicular","საღერძე და კიდურების ჩონჩხი"],"div"),
+       it("skeleton","reg_labels",["Regions","ნაწილები"],"reg"),
+       it("skeleton","shp_labels",["Bone shapes","ძვლის ფორმები"],"shp")]},
+     {name:["Skull","თავის ქალა"], items:[
+       it("skeleton","skull_front_labels",["Oblique view","ირიბი ხედი"],"skull_front"),
+       it("skeleton","skull_side_labels",["Side view","გვერდითი ხედი"],"skull_side"),
+       it("skeleton","skull_base_labels",["Base of the skull","ქალას ფუძე"],"skull_base"),
+       it("skeleton","skull_apart_labels",["Bones pulled apart","დაშორებული ძვლები"],"skull_apart")]},
+     {name:["Trunk","ტანი"], items:[
+       it("skeleton","spine_labels",["Vertebral column","ხერხემლის სვეტი"],"spine"),
+       it("skeleton","thorax_labels",["Thoracic cage","გულმკერდი"],"thorax"),
+       it("skeleton","pelvis_labels",["Pelvis","მენჯი"],"pelvis")]},
+     {name:["Hand and foot","მტევანი და ტერფი"], items:[
+       it("skeleton","hand_labels",["Right hand, back","მარჯვენა მტევანი, ზურგის მხარე"],"hand"),
+       it("skeleton","foot_labels",["Right foot","მარჯვენა ტერფი"],"foot")]}],
+    credit:[
+     `Bones: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a> 3.0, © The Database Center for Life Science, licence <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a> (Mitsuhashi et al., 2009).`,
+     `Coccyx, ear ossicles and the cartilages of ribs 8 to 10: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn, Marcin Zielinski and contributors), licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.`,
+     `The combined model and its renders are shared under CC BY-SA 4.0 with both credits above. Changes: the two models fitted together, simplified for the web, coloured, shaded and labelled in Georgian.`,
+     [`Good to know: this is one adult male body, not an average. The colour and fine grain of the bone are drawn, not scanned. The coccyx is one piece, and the wisdom teeth, the cartilage of the joints and the pubic symphysis, and the ligaments are not in the model. Facts were checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>.`,
+      `კარგია თუ იცი: მოდელი ერთი ზრდასრული მამაკაცის სხეულია და არა საშუალო. ძვლის ფერი და წვრილი ფაქტურა დახატულია, დასკანერებული არ არის. კუდუსუნი ერთ ნაწილადაა. მოდელში არ არის სიბრძნის კბილები, სახსრებისა და ბოქვენის შეერთების ხრტილი და იოგები. ფაქტები შემოწმებულია წიგნით <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>.`]]}
+  ]},
+ {id:"molecular", color:"#f7861e", cover:"img/thumb/dna_preview_helix.jpg",
+  name:["Molecular Biology","მოლეკულური ბიოლოგია"],
+  desc:["DNA in 3D: its structure, replication, transcription and translation, with a note on every part.","დნმ 3D-ში: აგებულება, რეპლიკაცია, ტრანსკრიფცია და ტრანსლაცია, განმარტებით თითოეულ ნაწილზე."],
+  model:{src:"dna.html", hash:{ka:"#ka"}, name:["DNA double helix","დნმ-ის ორმაგი სპირალი"], note:["Use the four tabs on the model. Tap a part or a colour chip for a short note. The model has its own EN / ქარ switch.","გამოიყენე მოდელის ოთხი ჩანართი. დააჭირე ნაწილს ან ფერს მოკლე განმარტებისთვის."]},
+  groups:[
+   {name:["Slides","სლაიდები"], items:[
+     it("dna","preview_helix",["Double helix","ორმაგი სპირალი"]),
+     it("dna","slide_structure",["Structure","აგებულება"]),
+     it("dna","slide_replication",["Replication","რეპლიკაცია"]),
+     it("dna","slide_transcription",["Transcription","ტრანსკრიფცია"]),
+     it("dna","slide_translation",["Translation","ტრანსლაცია"])]}
+  ],
+  credit:[
+   `All geometry was made for this model. Base atom positions follow the standard base reference frame (Olson et al., 2001); the sugar–phosphate backbone follows the B-DNA fibre model (Arnott and Hukins, 1972), so the major and minor grooves have their real widths (10 base pairs per turn, 3.38 Å rise). tRNA is built from A-form helices.`,
+   `Simplified for study: the enzymes and the ribosome are schematic. Their parts and overall shape follow textbook descriptions, not measured structures, and they are drawn smaller than real next to the DNA. The ribosome is cut open, Okazaki fragments are shortened to 14 nucleotides, and hydrogens are left out.`]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L = "en";
+try { L = localStorage.getItem("lab-lang") || ((navigator.language||"").startsWith("ka") ? "ka" : "en"); } catch(e) {}
+const tx = a => esc(a[L === "ka" ? 1 : 0]);
+const count = m => m.subs ? m.subs.reduce((n,s) => n + count(s), 0) : m.groups.reduce((n,g) => n + g.items.length, 0);
+
+const card = m => `
+  <button class="mod" data-id="${m.id}" style="--c:${m.color}">
+   <span class="cov">${[].concat(m.cover).map(c => `<img src="${c}" alt="">`).join("")}</span>
+   <div class="txt"><h2>${tx(m.name)}</h2><p>${tx(m.desc)}</p>
+    <div class="chips"><span>${m.subs ? T[L].mN(m.subs.length) : T[L].m3d}</span><span>${T[L].slidesN(count(m))}</span></div>
+    <span class="open">${T[L].open}</span></div>
+  </button>`;
+function home() {
+ $("h-title").textContent = T[L].title;
+ $("h-sub").textContent = T[L].sub;
+ $("mods").innerHTML = MODS.map(card).join("");
+}
+
+// the page of a group: its modules as cards, nothing heavy is loaded yet
+function choose(m) {
+ document.documentElement.style.setProperty("--acc", m.color);
+ up = "";
+ $("sec").innerHTML = `
+  <button class="back" id="back">${T[L].back}</button>
+  <div class="sec-head"><h1>${tx(m.name)}</h1><p>${tx(m.desc)}</p></div>
+  <h2 class="part">${T[L].choose}</h2>
+  <div class="mods in">${m.subs.map(card).join("")}</div>
+  <p class="more">${T[L].more}</p>`;
+}
+
+let flat = [], cur = 0, showAlt = false, up = "";
+function section(u, m) { // u: the module; m: the group it belongs to, if any
+ document.documentElement.style.setProperty("--acc", u.color);
+ up = m ? m.id : "";
+ flat = u.groups.flatMap(g => g.items);
+ let k = 0;
+ const sec = $("sec");
+ sec.innerHTML = `
+  <button class="back" id="back">${m ? "← " + tx(m.name) : T[L].back}</button>
+  <div class="sec-head"><h1>${tx(u.name)}</h1><p>${tx(u.desc)}</p></div>${m ? `
+  <div class="sys">${m.subs.map(s => `<a href="#${s.id}"${s === u ? ' aria-current="page"' : ""}>${tx(s.name)}</a>`).join("")}</div>` : ""}
+  <div class="tabs"><a href="#${u.id}" data-go="part-model">${T[L].model}</a>${u.notes ? `<a href="#${u.id}" data-go="part-notes">${T[L].notes}</a>` : ""}<a href="#${u.id}" data-go="part-slides">${T[L].slides}</a><a href="#${u.id}" data-go="part-credit">${T[L].credits}</a></div>
+  <h2 class="part" id="part-model">${tx(u.model.name)}</h2>
+  <div id="stage-slot"></div>
+  <div class="stage-bar"><span>${tx(u.model.note)}</span><button id="full">${T[L].full}</button></div>
+${u.notes ? `  <h2 class="part" id="part-notes">${T[L].notes}</h2><ul class="notes">${u.notes.map(n => `<li><b>${tx(n[0])}</b>${tx(n[1])}</li>`).join("")}</ul>` : ""}
+  <h2 class="part" id="part-slides">${T[L].slides}</h2>
+  ${u.groups.map(g => `<h3 class="grp">${tx(g.name)}</h3><div class="gal">${g.items.map(i => `<button data-k="${k++}"><img loading="lazy" decoding="async" width="560" height="315" src="${i.th}" alt=""><span>${tx(i.t)}</span></button>`).join("")}</div>`).join("")}
+  <div class="credit" id="part-credit"><p><b>${T[L].credits}</b></p>${u.credit.map(c => `<p>${Array.isArray(c) ? c[L === "ka" ? 1 : 0] : c}</p>`).join("")}</div>`;
+ const slot = $("stage-slot");
+ const st = document.createElement("div");
+ st.className = "stage";
+ st.innerHTML = `<div class="wait">${T[L].wait}</div><iframe title="${tx(u.model.name)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="fullscreen"></iframe>`;
+ st.querySelector("iframe").src = u.model.src + ((u.model.hash || {})[L] || "");
+ slot.replaceWith(st);
+}
+
+function route() {
+ const id = location.hash.slice(1), is = x => x.id === id || (x.aka || []).includes(id);
+ const m = MODS.find(x => is(x) || (x.subs || []).some(is)), u = m && m.subs && !is(m) ? m.subs.find(is) : null;
+ $("home").hidden = !!m;
+ $("sec").hidden = !m;
+ if (u) section(u, m);
+ else if (m && m.subs) choose(m);
+ else if (m) section(m);
+ else { document.documentElement.style.setProperty("--acc", "#f2c14e"); $("sec").innerHTML = ""; home(); }
+ window.scrollTo(0, 0);
+}
+
+function lang() {
+ document.documentElement.lang = L;
+ document.title = T[L].brand;
+ $("brand").textContent = T[L].brand;
+ $("foot").textContent = T[L].foot;
+ $("lb-x").textContent = T[L].close;
+ document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
+}
+
+function lbShow() {
+ const i = flat[cur];
+ $("lb-img").src = showAlt && i.alt ? i.alt : i.src;
+ $("lb-cap").textContent = i.t[L === "ka" ? 1 : 0] + "  ·  " + (cur + 1) + " / " + flat.length;
+ $("lb-lab").hidden = !i.alt;
+ $("lb-lab").textContent = showAlt ? T[L].labOff : T[L].labOn;
+ for (const u of [i.alt, flat[(cur + 1) % flat.length].src]) if (u) new Image().src = u; // ready before it is asked for
+}
+const lbOpen = k => { cur = k; showAlt = false; lbShow(); $("lb").classList.add("on"); $("lb-x").focus(); };
+const lbClose = () => $("lb").classList.remove("on");
+const step = d => { cur = (cur + d + flat.length) % flat.length; lbShow(); };
+
+document.querySelector(".lang").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b || b.dataset.l === L) return;
+ L = b.dataset.l;
+ try { localStorage.setItem("lab-lang", L); } catch(e) {}
+ lang(); route();
+});
+$("mods").addEventListener("click", e => { const b = e.target.closest(".mod"); if (b) location.hash = b.dataset.id; });
+$("sec").addEventListener("click", e => {
+ const t = e.target;
+ if (t.closest("#back")) { location.hash = up; return; }
+ const c = t.closest(".mod"); if (c) { location.hash = c.dataset.id; return; }
+ if (t.closest("#full")) { const s = document.querySelector(".stage"); try { const p = s.requestFullscreen ? s.requestFullscreen() : s.webkitRequestFullscreen && s.webkitRequestFullscreen(); p && p.catch && p.catch(() => {}); } catch(err) {} return; }
+ const go = t.closest("[data-go]"); if (go) { e.preventDefault(); $(go.dataset.go).scrollIntoView({behavior:"smooth"}); return; }
+ const g = t.closest(".gal button"); if (g) lbOpen(+g.dataset.k);
+});
+$("lb-prev").onclick = () => step(-1);
+$("lb-next").onclick = () => step(1);
+$("lb-x").onclick = lbClose;
+$("lb-lab").onclick = () => { showAlt = !showAlt; lbShow(); };
+$("lb").addEventListener("click", e => { if (e.target.id === "lb" || e.target.tagName === "FIGURE") lbClose(); });
+addEventListener("keydown", e => {
+ if (!$("lb").classList.contains("on")) return;
+ if (e.key === "Escape") lbClose();
+ else if (e.key === "ArrowLeft") step(-1);
+ else if (e.key === "ArrowRight") step(1);
+});
+addEventListener("hashchange", route);
+lang(); route();
+}
+</script>
+</body>
+</html>
