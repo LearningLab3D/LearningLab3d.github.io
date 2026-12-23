@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning Lab (Copy)</title>
-<meta name="claude:search" content="A learning website with 3D study modules. Organ Systems offers two: the human brain (lobes, Broca, Wernicke and Brodmann areas, slices, vessels, cranial nerves) and the skeletal system (all 206 bones, names in Georgian, Latin and English, a note on each). Molecular Biology has a 3D DNA model: structure, replication, transcription, translation. Each has a model to turn and tap, a gallery of labelled slides, and credits. Dark lab look, in English and Georgian.">
+<title>Learning Lab</title>
+<meta name="claude:search" content="A learning website with 3D study modules. Organ Systems: the human brain (lobes, Broca, Wernicke and Brodmann areas, slices, vessels, cranial nerves) and the skeleton (all 206 bones in Georgian, Latin and English). Embryology: prenatal development week by week, fertilization to birth, embryonic folding, germ layers, neurulation, somites, gut tube, fetus, gestational age. Molecular Biology: a 3D DNA model with replication, transcription, translation. Each has a model to turn and tap, labelled slides and credits. Dark lab look, in English and Georgian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -205,7 +205,46 @@ const MODS = [
   ],
   credit:[
    `All geometry was made for this model. Base atom positions follow the standard base reference frame (Olson et al., 2001); the sugar–phosphate backbone follows the B-DNA fibre model (Arnott and Hukins, 1972), so the major and minor grooves have their real widths (10 base pairs per turn, 3.38 Å rise). tRNA is built from A-form helices.`,
-   `Simplified for study: the enzymes and the ribosome are schematic. Their parts and overall shape follow textbook descriptions, not measured structures, and they are drawn smaller than real next to the DNA. The ribosome is cut open, Okazaki fragments are shortened to 14 nucleotides, and hydrogens are left out.`]}
+   `Simplified for study: the enzymes and the ribosome are schematic. Their parts and overall shape follow textbook descriptions, not measured structures, and they are drawn smaller than real next to the DNA. The ribosome is cut open, Okazaki fragments are shortened to 14 nucleotides, and hydrogens are left out.`]},
+ {id:"embryology", color:"#6f9bff", cover:"img/thumb/embryo_cover.jpg",
+  name:["Embryology","ემბრიოლოგია"],
+  desc:["From the zygote to birth in one 3D model: how a flat disc of three layers folds into a body, week by week.","ზიგოტიდან დაბადებამდე ერთ 3D მოდელში: როგორ იკეცება სამშრიანი ბრტყელი დისკო სხეულად, კვირების მიხედვით."],
+  model:{src:"embryo.html", hash:{en:"#en",ka:"#ka"}, name:["Prenatal development in 3D","ემბრიონის განვითარება 3D-ში"], note:["Drag the time bar or press Play. Try Midline cut and Transverse cut on days 20 to 28. Tap a part to read about it.","გადაადგილე დროის ზოლი ან დააჭირე დაკვრას. სცადე შუა და განივი ჭრილი 20–28-ე დღეებზე. დააჭირე ნაწილს მისი აღწერის წასაკითხად."]},
+  notes:[
+   [["Which weeks","რომელი კვირები"],["Weeks are counted from fertilization. Gestational age is 2 weeks more and is always shown beside it. The due date is week 38 here, gestational week 40.","კვირები განაყოფიერებიდან ითვლება. გესტაციური ასაკი 2 კვირით მეტია და ყოველთვის გვერდით წერია. მშობიარობის ვადა აქ 38-ე კვირაა, გესტაციური 40."]],
+   [["Head and tail folds","თავისა და კუდის ნახვევები"],["The head fold carries the heart and the septum transversum under the foregut. The tail fold brings the connecting stalk and the cloacal membrane to the belly side.","თავის ნახვევს გული და განივი ძგიდე წინა ნაწლავის ქვეშ გადააქვს. კუდის ნახვევს ჩანასახოვანი ფეხი და კლოაკის მემბრანა მუცლის მხარეს მოაქვს."]],
+   [["Lateral folds","ლატერალური ნახვევები"],["They close the body wall and pinch the midgut off the yolk sac. The narrow neck that stays is the vitelline duct.","სხეულის კედელს კრავს და შუა ნაწლავს ყვითრის პარკისგან გამოყოფს. დარჩენილი ვიწრო ყელი ყვითრის სადინარია."]],
+   [["Ectoderm","ექტოდერმა"],["Epidermis, brain and spinal cord, retina and lens. Neural crest: ganglia, melanocytes, adrenal medulla, much of the face.","ეპიდერმისი, თავისა და ზურგის ტვინი, ბადურა და ბროლი. ნერვული ქედი: განგლიები, მელანოციტები, თირკმელზედა ჯირკვლის ტვინოვანი ნივთიერება, სახის დიდი ნაწილი."]],
+   [["Mesoderm","მეზოდერმა"],["Skeleton, muscles, dermis, heart and vessels, blood, kidneys, gonads.","ჩონჩხი, კუნთები, დერმა, გული და სისხლძარღვები, სისხლი, თირკმელები, სასქესო ჯირკვლები."]],
+   [["Endoderm","ენდოდერმა"],["Lining of the gut and the airways, liver, pancreas, thyroid, lining of the bladder.","ნაწლავისა და სასუნთქი გზების შიგნითა საფარი, ღვიძლი, კუჭქვეშა ჯირკვალი, ფარისებრი ჯირკვალი, შარდის ბუშტის საფარი."]]],
+  groups:[
+   {name:["Weeks 0 to 2","კვირა 0–2"], items:[
+     it("embryo","morula_labels",["Day 3, cleavage","დღე 3, დანაწევრება"],"morula"),
+     it("embryo","blastocyst_labels",["Day 5, blastocyst","დღე 5, ბლასტოცისტა"],"blastocyst"),
+     it("embryo","bilaminar_labels",["Day 10, two layers","დღე 10, ორი შრე"],"bilaminar"),
+     it("embryo","trilaminar_labels",["Day 17, primitive streak","დღე 17, პირველადი ზოლი"],"trilaminar")]},
+   {name:["Folding, days 21 to 32","დაკეცვა, დღე 21–32"], items:[
+     it("embryo","fold21_labels",["Day 21, folding starts","დღე 21, დაკეცვა იწყება"],"fold21"),
+     it("embryo","groove22_labels",["Day 22, neural groove from the back","დღე 22, ნერვული ღარი ზურგიდან"],"groove22"),
+     it("embryo","fold23_cut_labels",["Day 23, midline cut","დღე 23, შუა ჭრილი"],"fold23_cut"),
+     it("embryo","cross24_labels",["Day 24, transverse cut","დღე 24, განივი ჭრილი"],"cross24"),
+     it("embryo","fold25_cut_labels",["Day 25, midline cut","დღე 25, შუა ჭრილი"],"fold25_cut"),
+     it("embryo","fold28_labels",["Day 28, the body is closed","დღე 28, სხეული დახურულია"],"fold28"),
+     it("embryo","inside32_labels",["Day 32, skin removed","დღე 32, კანის გარეშე"],"inside32")]},
+   {name:["Weeks 5 to 8","კვირა 5–8"], items:[
+     it("embryo","week5_labels",["Day 36, limb buds","დღე 36, კიდურის ჩანასახები"],"week5"),
+     it("embryo","week7_labels",["Day 49, fingers and gut loop in the cord","დღე 49, თითები და ნაწლავის მარყუჟი ჭიპლარში"],"week7"),
+     it("embryo","week8_cut_labels",["Day 57, midline cut","დღე 57, შუა ჭრილი"],"week8_cut")]},
+   {name:["Fetus","ნაყოფი"], items:[
+     it("embryo","week12_labels",["Week 12","კვირა 12"],"week12"),
+     it("embryo","week20_labels",["Week 20","კვირა 20"],"week20"),
+     it("embryo","week27_labels",["Week 27","კვირა 27"],"week27"),
+     it("embryo","week38_labels",["Week 38, due date","კვირა 38, მშობიარობის ვადა"],"week38")]}],
+  credit:[
+   `Body base mesh and baby shape: <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a>, CC0. All other shapes were computed for this model. 3D engine: three.js.`,
+   `Facts and dates: <a href="https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_table">UNSW Embryology</a>, <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development">OpenStax Anatomy and Physiology 2e</a>, the <a href="https://www.ehd.org/interactive_timeline_pdf.php?level=all">Endowment for Human Development</a> timeline and others. Each week in the model names its own sources.`,
+   [`Schematic, for study only: the order, place and timing of folding follow the sources. Organ sizes, wall thickness, the course of the cord and vessels and the brain folds are simplified, and the fetus between weeks 9 and 20 is approximate. Not a scan of a real embryo and not for diagnosis.`,
+    `სქემატურია და მხოლოდ სასწავლოდაა: დაკეცვის თანმიმდევრობა, მდებარეობა და დრო წყაროებს მიჰყვება. ორგანოების ზომა, კედლების სისქე, ჭიპლარისა და სისხლძარღვების მიმართულება და ტვინის ხვეულები გამარტივებულია, 9–20 კვირის ნაყოფი კი მიახლოებითია. ეს ნამდვილი ემბრიონის სკანი არ არის და დიაგნოსტიკისთვის არ გამოიყენება.`]]}
 ];
 
 /* The Conspects page. A module that has "notes" shows up there by itself.
