@@ -23,7 +23,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-family:"Space Grotesk","Noto Sans Georgian",sans-serif;font-size:18px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
 .brand svg{flex:none}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.top .brand{margin-inline-end:12px}
+.nav{display:flex;gap:4px;margin-inline-end:auto}
+.mods.fill{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);background:rgba(255,255,255,.09)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:none;padding:0 14px;min-height:40px;font-size:14px;color:var(--mut)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .hero{padding:clamp(28px,6vw,64px) 0 clamp(18px,3vw,28px)}
@@ -68,6 +74,11 @@ h3.grp{font-size:18px;margin:22px 0 10px;color:var(--acc)}
 .gal button:hover{border-color:var(--acc)}
 .credit{margin:40px 0 60px;padding:16px 18px;border-radius:14px;background:var(--band);color:var(--mut);font-size:14px}
 .credit p{margin:0 0 6px}
+a.mod{color:inherit;text-decoration:none}
+.sheet{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.2vw,14px);aspect-ratio:16/9;padding:0 clamp(20px,3vw,40px);background:#0d1420;overflow:hidden}
+.sheet span{display:block;border-inline-start:4px solid var(--c);padding-inline-start:12px;font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go3d{display:inline-flex;align-items:center;min-height:44px;margin:22px 0 60px;padding:0 18px;border-radius:12px;background:var(--acc);color:#0b0f16;font-weight:700;text-decoration:none}
+@media (max-width:640px){.top .wrap{flex-wrap:wrap;gap:0 12px;padding-block:8px}.top .brand{flex:1 1 0;margin:0;font-size:16px;line-height:1.2}.nav{order:3;width:100%;margin-top:6px}.nav a{flex:1;justify-content:center}html{scroll-padding-top:124px}}
 #lb{position:fixed;inset:0;z-index:20;background:rgba(4,6,10,.94);display:none;flex-direction:column}
 #lb.on{display:flex}
 #lb figure{flex:1;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;min-height:0}
@@ -83,6 +94,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 <body>
 <div class="top"><div class="wrap">
  <a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="14" r="7" fill="#f2c14e"/><path d="M17 4c6 4 6 16 0 20M23 4c-6 4-6 16 0 20M18 9h4M17.5 14h5M18 19h4" stroke="#f7861e" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="brand">Learning Lab</span></a>
+ <nav class="nav" id="nav"><a href="#modules"></a><a href="#conspects"></a></nav>
  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ka">ქარ</button></div>
 </div></div>
 
@@ -103,8 +115,10 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
 <script>
 {
 const T = {
- en:{brand:"Learning Lab",title:"Pick a module to study",sub:"Each module opens its own section with an interactive 3D model, slides and notes.",open:"Open module →",back:"← All modules",model:"Interactive 3D model",slides:"Slides",full:"Full screen",wait:"Loading the 3D model…",close:"Close",labOn:"Hide labels",labOff:"Show labels",slidesN:n=>n+" slides",m3d:"3D model",foot:"Made for study. Models and slides keep their credits below each module.",credits:"Credits",notes:"Short notes",more:"More systems will be added here.",choose:"Choose a system",mN:n=>"3D models: "+n},
- ka:{brand:"სასწავლო ლაბორატორია",title:"აირჩიე მოდული",sub:"თითოეული მოდული ხსნის საკუთარ განყოფილებას: ინტერაქტიული 3D მოდელი, სლაიდები და განმარტებები.",open:"მოდულის გახსნა →",back:"← ყველა მოდული",model:"ინტერაქტიული 3D მოდელი",slides:"სლაიდები",full:"მთელ ეკრანზე",wait:"3D მოდელი იტვირთება…",close:"დახურვა",labOn:"წარწერების დამალვა",labOff:"წარწერების ჩვენება",slidesN:n=>n+" სლაიდი",m3d:"3D მოდელი",foot:"შექმნილია სასწავლად. მოდელების წყაროები მითითებულია თითოეული მოდულის ბოლოს.",credits:"წყაროები",notes:"მოკლე კონსპექტი",more:"სხვა სისტემები აქ თანდათან დაემატება.",choose:"აირჩიე სისტემა",mN:n=>"3D მოდელი: "+n}
+ en:{brand:"Learning Lab",title:"Pick a module to study",sub:"Each module opens its own section with an interactive 3D model, slides and notes.",open:"Open module →",back:"← All modules",model:"Interactive 3D model",slides:"Slides",full:"Full screen",wait:"Loading the 3D model…",close:"Close",labOn:"Hide labels",labOff:"Show labels",slidesN:n=>n+" slides",m3d:"3D model",foot:"Made for study. Models and slides keep their credits below each module.",credits:"Credits",notes:"Short notes",more:"More systems will be added here.",choose:"Choose a system",mN:n=>"3D models: "+n,
+  navM:"Modules",navC:"Conspects",startT:"Where do you want to start?",startS:"Explore the 3D models or read a short conspect.",mDesc:"Turn the 3D models, tap their parts and look through the slides.",cDesc:"Short written notes for learning and revising a topic.",openM:"Open modules →",openC:"Open conspects →",cN:n=>n+(n===1?" conspect":" conspects"),cTitle:"Pick a conspect to read",cOpen:"Read →",cBack:"← All conspects",cMore:"More conspects will be added here.",points:n=>n+" key points",file:"File",to3d:"Open the 3D model →"},
+ ka:{brand:"სასწავლო ლაბორატორია",title:"აირჩიე მოდული",sub:"თითოეული მოდული ხსნის საკუთარ განყოფილებას: ინტერაქტიული 3D მოდელი, სლაიდები და განმარტებები.",open:"მოდულის გახსნა →",back:"← ყველა მოდული",model:"ინტერაქტიული 3D მოდელი",slides:"სლაიდები",full:"მთელ ეკრანზე",wait:"3D მოდელი იტვირთება…",close:"დახურვა",labOn:"წარწერების დამალვა",labOff:"წარწერების ჩვენება",slidesN:n=>n+" სლაიდი",m3d:"3D მოდელი",foot:"შექმნილია სასწავლად. მოდელების წყაროები მითითებულია თითოეული მოდულის ბოლოს.",credits:"წყაროები",notes:"მოკლე კონსპექტი",more:"სხვა სისტემები აქ თანდათან დაემატება.",choose:"აირჩიე სისტემა",mN:n=>"3D მოდელი: "+n,
+  navM:"მოდულები",navC:"კონსპექტები",startT:"საიდან გინდა დაიწყო?",startS:"დაათვალიერე 3D მოდელები ან წაიკითხე მოკლე კონსპექტი.",mDesc:"დაატრიალე 3D მოდელები, დააჭირე ნაწილებს და ნახე სლაიდები.",cDesc:"მოკლე ჩანაწერები თემის სასწავლად და გასამეორებლად.",openM:"მოდულების გახსნა →",openC:"კონსპექტების გახსნა →",cN:n=>n+" კონსპექტი",cTitle:"აირჩიე კონსპექტი",cOpen:"წაკითხვა →",cBack:"← ყველა კონსპექტი",cMore:"აქ სხვა კონსპექტებიც დაემატება.",points:n=>n+" მთავარი საკითხი",file:"ფაილი",to3d:"3D მოდელის გახსნა →"}
 };
 
 const V = {lateral:["Lateral view","გვერდითი ხედი"],medial:["Medial view","მედიალური ხედი"],superior:["Top view","ზედა ხედი"],inferior:["Bottom view","ქვედა ხედი"],oblique:["Oblique view","ირიბი ხედი"],back:["Back view","უკანა ხედი"],glass:["See-through view","გამჭვირვალე ხედი"],willis:["Circle of Willis","უილისის წრე"]};
@@ -194,6 +208,12 @@ const MODS = [
    `Simplified for study: the enzymes and the ribosome are schematic. Their parts and overall shape follow textbook descriptions, not measured structures, and they are drawn smaller than real next to the DNA. The ribosome is cut open, Okazaki fragments are shortened to 14 nucleotides, and hydrogens are left out.`]}
 ];
 
+/* The Conspects page. A module that has "notes" shows up there by itself.
+   To add a conspect that is a file, put the file in a folder named "conspects" and add a line here, for example:
+   {color:"#f2c14e", name:["Brain lobes","ტვინის წილები"], desc:["Short description","მოკლე აღწერა"], file:"conspects/brain-lobes.pdf"}, */
+const CONSPECTS = [
+];
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let L = "en";
@@ -208,6 +228,54 @@ const card = m => `
     <div class="chips"><span>${m.subs ? T[L].mN(m.subs.length) : T[L].m3d}</span><span>${T[L].slidesN(count(m))}</span></div>
     <span class="open">${T[L].open}</span></div>
   </button>`;
+const leaves = MODS.flatMap(m => m.subs || [m]);
+const noted = leaves.filter(m => m.notes);
+const sheet = m => `<span class="sheet">${m.notes.slice(0,4).map(n => `<span>${tx(n[0])}</span>`).join("")}</span>`;
+
+// the first page: modules or conspects
+function start() {
+ const n = noted.length + CONSPECTS.length, covers = MODS.flatMap(m => [].concat(m.cover));
+ $("sec").innerHTML = `
+  <div class="hero"><h1>${T[L].startT}</h1><p>${T[L].startS}</p></div>
+  <div class="mods">
+   <a class="mod" href="#modules" style="--c:#f2c14e"><span class="cov">${[covers[0], covers[covers.length - 1]].map(c => `<img src="${c}" alt="">`).join("")}</span>
+    <div class="txt"><h2>${T[L].navM}</h2><p>${T[L].mDesc}</p>
+     <div class="chips"><span>${T[L].mN(leaves.length)}</span><span>${T[L].slidesN(leaves.reduce((a,m) => a + count(m), 0))}</span></div>
+     <span class="open">${T[L].openM}</span></div></a>
+   <a class="mod" href="#conspects" style="--c:#7cc6a4">${noted.length ? sheet(noted[0]) : ""}
+    <div class="txt"><h2>${T[L].navC}</h2><p>${T[L].cDesc}</p>
+     <div class="chips"><span>${T[L].cN(n)}</span></div>
+     <span class="open">${T[L].openC}</span></div></a>
+  </div>`;
+}
+
+// the list of conspects
+function conspects() {
+ $("sec").innerHTML = `
+  <div class="hero"><h1>${T[L].cTitle}</h1><p>${T[L].cDesc}</p></div>
+  <div class="mods in fill">${noted.map(m => `
+   <a class="mod" href="#notes-${m.id}" style="--c:${m.color}">${sheet(m)}
+    <div class="txt"><h2>${tx(m.name)}</h2>
+     <div class="chips"><span>${T[L].points(m.notes.length)}</span></div>
+     <span class="open">${T[L].cOpen}</span></div></a>`).join("")}${CONSPECTS.map(c => `
+   <a class="mod" href="${esc(c.file)}" target="_blank" rel="noopener" style="--c:${c.color}">
+    <div class="txt"><h2>${tx(c.name)}</h2><p>${tx(c.desc)}</p>
+     <div class="chips"><span>${T[L].file}</span></div>
+     <span class="open">${T[L].cOpen}</span></div></a>`).join("")}</div>
+  <p class="more">${T[L].cMore}</p>`;
+}
+
+// one conspect, made from the notes of a module
+function conspect(m) {
+ document.documentElement.style.setProperty("--acc", m.color);
+ up = "conspects";
+ $("sec").innerHTML = `
+  <button class="back" id="back">${T[L].cBack}</button>
+  <div class="sec-head"><h1>${tx(m.name)}</h1></div>
+  <ul class="notes" style="margin-top:22px">${m.notes.map(n => `<li><b>${tx(n[0])}</b>${tx(n[1])}</li>`).join("")}</ul>
+  <a class="go3d" href="#${m.id}">${T[L].to3d}</a>`;
+}
+
 function home() {
  $("h-title").textContent = T[L].title;
  $("h-sub").textContent = T[L].sub;
@@ -217,7 +285,7 @@ function home() {
 // the page of a group: its modules as cards, nothing heavy is loaded yet
 function choose(m) {
  document.documentElement.style.setProperty("--acc", m.color);
- up = "";
+ up = "modules";
  $("sec").innerHTML = `
   <button class="back" id="back">${T[L].back}</button>
   <div class="sec-head"><h1>${tx(m.name)}</h1><p>${tx(m.desc)}</p></div>
@@ -229,7 +297,7 @@ function choose(m) {
 let flat = [], cur = 0, showAlt = false, up = "";
 function section(u, m) { // u: the module; m: the group it belongs to, if any
  document.documentElement.style.setProperty("--acc", u.color);
- up = m ? m.id : "";
+ up = m ? m.id : "modules";
  flat = u.groups.flatMap(g => g.items);
  let k = 0;
  const sec = $("sec");
@@ -256,12 +324,18 @@ ${u.notes ? `  <h2 class="part" id="part-notes">${T[L].notes}</h2><ul class="not
 function route() {
  const id = location.hash.slice(1), is = x => x.id === id || (x.aka || []).includes(id);
  const m = MODS.find(x => is(x) || (x.subs || []).some(is)), u = m && m.subs && !is(m) ? m.subs.find(is) : null;
- $("home").hidden = !!m;
- $("sec").hidden = !m;
+ const n = noted.find(x => id === "notes-" + x.id), list = id === "modules", con = id === "conspects" || !!n;
+ $("home").hidden = !list;
+ $("sec").hidden = list;
+ document.documentElement.style.setProperty("--acc", "#f2c14e");
  if (u) section(u, m);
  else if (m && m.subs) choose(m);
  else if (m) section(m);
- else { document.documentElement.style.setProperty("--acc", "#f2c14e"); $("sec").innerHTML = ""; home(); }
+ else if (n) conspect(n);
+ else if (con) conspects();
+ else if (list) { $("sec").innerHTML = ""; home(); }
+ else start();
+ [list || !!m, con].forEach((on, i) => { const a = $("nav").children[i]; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
  window.scrollTo(0, 0);
 }
 
@@ -270,6 +344,8 @@ function lang() {
  document.title = T[L].brand;
  $("brand").textContent = T[L].brand;
  $("foot").textContent = T[L].foot;
+ $("nav").children[0].textContent = T[L].navM;
+ $("nav").children[1].textContent = T[L].navC;
  $("lb-x").textContent = T[L].close;
  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
 }
@@ -296,7 +372,7 @@ $("mods").addEventListener("click", e => { const b = e.target.closest(".mod"); i
 $("sec").addEventListener("click", e => {
  const t = e.target;
  if (t.closest("#back")) { location.hash = up; return; }
- const c = t.closest(".mod"); if (c) { location.hash = c.dataset.id; return; }
+ const c = t.closest(".mod[data-id]"); if (c) { location.hash = c.dataset.id; return; }
  if (t.closest("#full")) { const s = document.querySelector(".stage"); try { const p = s.requestFullscreen ? s.requestFullscreen() : s.webkitRequestFullscreen && s.webkitRequestFullscreen(); p && p.catch && p.catch(() => {}); } catch(err) {} return; }
  const go = t.closest("[data-go]"); if (go) { e.preventDefault(); $(go.dataset.go).scrollIntoView({behavior:"smooth"}); return; }
  const g = t.closest(".gal button"); if (g) lbOpen(+g.dataset.k);
